@@ -3,6 +3,7 @@
 *.parquet
 *.csv
 IMDB Dataset.csv
+results/
 
 .venv/
 venv/

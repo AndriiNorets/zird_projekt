@@ -9,11 +9,15 @@ dependencies = [
     "pyarrow>=15.0.0",
     "requests>=2.31.0",
     "nltk>=3.8.1",
-    "python-dotenv>=1.0.0"
+    "python-dotenv>=1.0.0",
+    "scikit-learn>=1.4.0",
+    "sentence-transformers>=2.6.0",
+    "kaggle>=1.7.4.5",
 ]
 
 [project.scripts]
 zird-projekt = "zird_projekt.main:main"
+zird-model = "zird_projekt.model:main"
 
 [build-system]
 requires = ["hatchling"]
