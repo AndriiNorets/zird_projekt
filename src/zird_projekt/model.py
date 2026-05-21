@@ -161,7 +161,7 @@ def build_report(comparison: pd.DataFrame, top_features: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
-def main():
+def main(args_list=None):
     parser = argparse.ArgumentParser(
         description="Trening i ewaluacja modeli analizy sentymentu recenzji"
     )
@@ -190,12 +190,12 @@ def main():
         action="store_true",
         help="Pomiń reprezentację BERT (szybsze iteracje / brak GPU)",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(args_list)
 
     os.makedirs(args.output_dir, exist_ok=True)
 
     df = load_data(args.data)
-    X_train, X_test, y_train, y_test = split_data(df, args.test_size
+    X_train, X_test, y_train, y_test = split_data(df, args.test_size)
 
     results = []
     tfidf_clf = None

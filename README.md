@@ -1,0 +1,1 @@
+`python -m zird_projekt.main`

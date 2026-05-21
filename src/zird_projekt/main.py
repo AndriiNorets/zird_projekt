@@ -2,6 +2,7 @@ import os
 import argparse
 from dotenv import load_dotenv
 from .pipeline import DataPipeline
+from .model import main as model_main
 
 
 def main():
@@ -25,11 +26,13 @@ def main():
         help="Ścieżka do datasetu IMDB z Kaggle (CSV)",
     )
 
-    args = parser.parse_args()
+    args, remaining = parser.parse_known_args()
 
     # Inicjalizacja oraz uruchomienie orkiestratora
     pipeline = DataPipeline(omdb_key=args.omdb_key, kaggle_csv=args.kaggle_csv)
     pipeline.run()
+    # Uruchomienie modelu treningowego po przygotowaniu danych
+    model_main(remaining)
 
 
 if __name__ == "__main__":
